@@ -77,6 +77,8 @@ jobs:
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Upload web/ frontend artifact only
         uses: actions/upload-pages-artifact@v3
