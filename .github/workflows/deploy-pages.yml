@@ -1,0 +1,88 @@
+name: Deploy Chat Archive Reader to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run server and core unit tests
+        run: |
+          python3 -m unittest discover -s tests -p "test_server.py" -v
+          node --test tests/test_core.mjs
+
+      - name: Verify web/ bundle relative paths, CSP, and zero external requests
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          web = Path("web")
+          html = (web / "index.html").read_text(encoding="utf-8")
+          assert 'http-equiv="Content-Security-Policy"' in html
+          assert "default-src 'none'" in html
+          assert "Open externally" not in (web / "app.js").read_text(encoding="utf-8")
+          assert "Your chats and attachments are processed on your device." in html
+          assert 'href="./styles.css"' in html
+          assert 'src="./app.js"' in html
+          assert 'href="./favicon.svg"' in html
+          assert 'href="/' not in html and 'src="/' not in html
+          assert (web / ".nojekyll").exists()
+          assert (web / "sw.js").exists()
+          assert (web / "vendor" / "fflate.js").exists()
+
+          for p in web.rglob("*"):
+              if p.is_file() and p.suffix in {".html", ".css", ".js"} and "vendor" not in p.parts:
+                  txt = p.read_text(encoding="utf-8")
+                  for m in re.finditer(r"https?://[^\s'\"`<>]+", txt):
+                      url = m.group(0)
+                      assert url.startswith("https://example.org/") or url.startswith("https://example.com"), f"Unexpected URL in {p}: {url}"
+          print("Static web/ privacy and Pages path verification passed.")
+          PY
+
+  deploy:
+    needs: verify
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload web/ frontend artifact only
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

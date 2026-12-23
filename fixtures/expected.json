@@ -1,0 +1,123 @@
+{
+  "demo-android.txt": {
+    "format": "android",
+    "dateOrder": "DMY",
+    "dateAmbiguous": false,
+    "messageCount": 19,
+    "systemCount": 4,
+    "senderCount": 4,
+    "senders": {
+      "Maya Patel": 5,
+      "Dev Kulkarni": 4,
+      "Aarav Joshi": 4,
+      "+91 98200 55102": 2
+    },
+    "dateSpan": {
+      "start": "2026-12-17",
+      "end": "2026-12-20"
+    },
+    "warningCount": 0,
+    "namedAttachments": [
+      "IMG-20261218-WA0001.jpg",
+      "voice-note.wav",
+      "clip-trail.webm",
+      "clip-trail.mp4",
+      "itinerary.pdf",
+      "dup-photo.png",
+      "trail-poster.png"
+    ],
+    "omittedAttachmentCount": 1,
+    "ordinaryTextFilenamesNotAttached": [
+      "budget-draft.pdf"
+    ],
+    "sameTimestampCheck": {
+      "localDate": "2026-12-18",
+      "localTime": "09:15",
+      "orderedSenders": [
+        "Maya Patel",
+        "Dev Kulkarni"
+      ]
+    },
+    "addedPhraseIsNormalMessage": "I added Dev Kulkarni to the spreadsheet",
+    "multilineContains": "Bring rain covers just in case.",
+    "unicodeSamples": [
+      "नमस्कार मंडळी! उद्या सकाळी १० वाजता भेटूया का?",
+      "बहुत बढ़िया! Yes, I am in ✅"
+    ],
+    "urlSample": "https://example.org/trek-checklist",
+    "xssProbeLiteral": "<img src=x onerror=alert(1)> <script>alert(\"xss\")</script>"
+  },
+  "demo-android-direct.txt": {
+    "format": "android",
+    "dateOrder": "DMY",
+    "dateAmbiguous": false,
+    "messageCount": 5,
+    "systemCount": 1,
+    "senderCount": 2,
+    "senders": {
+      "Maya Patel": 2,
+      "Dev Kulkarni": 2
+    },
+    "dateSpan": {
+      "start": "2026-12-17",
+      "end": "2026-12-18"
+    },
+    "warningCount": 0,
+    "namedAttachments": [
+      "diagram-route.png"
+    ],
+    "omittedAttachmentCount": 0
+  },
+  "demo-iphone.txt": {
+    "format": "iphone",
+    "dateOrder": "DMY",
+    "dateAmbiguous": false,
+    "messageCount": 8,
+    "systemCount": 1,
+    "senderCount": 2,
+    "senders": {
+      "Priya Nair": 4,
+      "Rohan Desai": 3
+    },
+    "dateSpan": {
+      "start": "2026-12-17",
+      "end": "2026-12-18"
+    },
+    "warningCount": 0,
+    "namedAttachments": [
+      "00000001-itinerary.pdf"
+    ],
+    "omittedAttachmentCount": 2,
+    "omittedHints": [
+      "packing-list.pdf"
+    ],
+    "ordinaryTextFilenamesNotAttached": [
+      "plan-summary.pdf"
+    ],
+    "sameTimestampCheck": {
+      "localDate": "2026-12-18",
+      "localTime": "13:05:33",
+      "orderedSenders": [
+        "Rohan Desai",
+        "Priya Nair"
+      ]
+    }
+  },
+  "demo-ambiguous.txt": {
+    "format": "android",
+    "dateAmbiguous": true,
+    "messageCount": 3,
+    "systemCount": 0,
+    "senderCount": 2,
+    "dmyDates": [
+      "2026-05-04",
+      "2026-08-06",
+      "2026-09-07"
+    ],
+    "mdyDates": [
+      "2026-04-05",
+      "2026-06-08",
+      "2026-07-09"
+    ]
+  }
+}

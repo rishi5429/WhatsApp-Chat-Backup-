@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; media-src 'self' blob:; worker-src 'self'; connect-src 'self'; font-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"
+    >
+    <meta
+      name="description"
+      content="Private, browser-only WhatsApp chat archive reader, attachment linker, and portable .chatarchive.zip backup tool."
+    >
+    <title>Chat Archive Reader — Local Browser Archive</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#timeline">Skip to conversation</a>
+
+    <div class="app-shell">
+      <aside id="sidebar" class="sidebar" aria-label="Saved chats, import, and backup">
+        <div class="sidebar-header">
+          <div class="brand">
+            <img class="brand-icon" src="./favicon.svg" alt="" width="28" height="28">
+            <div>
+              <p class="brand-title">Chat Archive Reader</p>
+              <p class="brand-sub">Browser-only &bull; No uploads</p>
+            </div>
+          </div>
+          <button
+            id="btn-close-sidebar"
+            class="icon-btn mobile-only"
+            type="button"
+            aria-label="Close sidebar"
+          >Close</button>
+        </div>
+
+        <div class="sidebar-actions">
+          <button id="btn-import" class="btn btn-primary btn-block" type="button">
+            Import .txt or .zip
+          </button>
+          <div class="sidebar-btn-row">
+            <button id="btn-restore-backup" class="btn btn-secondary btn-sm" type="button">
+              Restore backup
+            </button>
+            <button id="btn-sidebar-demo" class="btn btn-ghost btn-sm" type="button">
+              Try a demo
+            </button>
+          </div>
+          <input
+            id="import-file-input"
+            class="visually-hidden"
+            type="file"
+            accept=".txt,.zip,.chatarchive.zip,text/plain,application/zip,application/x-zip-compressed"
+            aria-label="Choose exported WhatsApp text or ZIP file"
+          >
+          <input
+            id="restore-file-input"
+            class="visually-hidden"
+            type="file"
+            accept=".zip,.chatarchive.zip,application/zip,application/x-zip-compressed"
+            aria-label="Choose a .chatarchive.zip backup file to restore"
+          >
+          <div
+            id="drop-zone"
+            class="drop-zone"
+            role="button"
+            tabindex="0"
+            aria-label="Drop a WhatsApp .txt, .zip, or .chatarchive.zip file here or press Enter to choose"
+          >
+            Or drop a <code>.txt</code>, <code>.zip</code>, or <code>.chatarchive.zip</code> here
+          </div>
+        </div>
+
+        <section class="saved-section" aria-labelledby="saved-heading">
+          <div class="section-row">
+            <h2 id="saved-heading" class="section-title">Saved chats</h2>
+            <span id="saved-count" class="pill pill-muted">0</span>
+          </div>
+          <div id="origin-policy-note" class="callout callout-warn sidebar-callout" hidden></div>
+          <ul id="saved-chats-list" class="saved-list" aria-live="polite"></ul>
+          <p id="saved-empty" class="muted-note">
+            Session-only is the default. Optional browser saves live only in this browser profile and
+            can disappear if site data is cleared — download a portable backup to keep a copy you control.
+          </p>
+          <div class="saved-footer-actions">
+            <p id="storage-estimate" class="storage-estimate" hidden></p>
+            <button
+              id="btn-clear-all-data"
+              class="btn btn-danger-outline btn-sm btn-block"
+              type="button"
+              hidden
+            >Clear all local data</button>
+          </div>
+        </section>
+
+        <footer class="sidebar-footer">
+          <p id="privacy-notice" class="privacy-note">
+            Your chats and attachments are processed on your device. The app does not upload them.
+            GitHub Pages serves the app and logs visitor IP addresses for security.
+          </p>
+          <p id="offline-status" class="offline-status" hidden></p>
+        </footer>
+      </aside>
+
+      <div id="sidebar-backdrop" class="backdrop" hidden></div>
+
+      <main class="main-area">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button
+              id="btn-toggle-sidebar"
+              class="btn btn-ghost mobile-only"
+              type="button"
+              aria-expanded="false"
+              aria-controls="sidebar"
+            >Chats</button>
+            <div class="chat-heading-wrap">
+              <h1 id="chat-title" class="chat-title">Chat Archive Reader</h1>
+              <div id="chat-meta" class="chat-meta" hidden></div>
+            </div>
+          </div>
+
+          <div id="chat-actions" class="topbar-actions" hidden>
+            <label class="me-control" for="me-select">
+              <span class="me-label">Me</span>
+              <select id="me-select" class="select-compact" aria-label="Select which sender is Me">
+                <option value="">Neutral layout</option>
+              </select>
+            </label>
+
+            <button
+              id="btn-toggle-search"
+              class="btn btn-secondary"
+              type="button"
+              aria-expanded="false"
+              aria-controls="search-panel"
+            >Search</button>
+
+            <button
+              id="btn-add-files"
+              class="btn btn-secondary"
+              type="button"
+            >Add files</button>
+            <input
+              id="batch-file-input"
+              class="visually-hidden"
+              type="file"
+              multiple
+              aria-label="Choose attachment files to match"
+            >
+            <input
+              id="single-file-input"
+              class="visually-hidden"
+              type="file"
+              aria-label="Choose one local attachment file"
+            >
+
+            <button
+              id="btn-toggle-attachments"
+              class="btn btn-secondary"
+              type="button"
+              aria-expanded="false"
+              aria-controls="attachments-panel"
+            >Attachments <span id="attachments-badge" class="pill pill-muted">0</span></button>
+
+            <button
+              id="btn-info"
+              class="btn btn-ghost"
+              type="button"
+              aria-label="Show chat details and import warnings"
+            >Info</button>
+
+            <button
+              id="btn-download-backup"
+              class="btn btn-secondary"
+              type="button"
+              title="Download an unencrypted portable .chatarchive.zip backup"
+            >Download backup</button>
+
+            <button
+              id="btn-save-chat"
+              class="btn btn-primary"
+              type="button"
+            >Save on this device</button>
+          </div>
+        </header>
+
+        <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden>
+          <span id="status-text" class="status-text"></span>
+          <button id="btn-dismiss-status" class="icon-btn" type="button" aria-label="Dismiss message">Dismiss</button>
+        </div>
+
+        <section id="search-panel" class="search-panel" aria-label="Search and filters" hidden>
+          <div class="search-grid">
+            <label class="field search-query-field" for="search-input">
+              <span class="field-label">Search text or filename</span>
+              <input
+                id="search-input"
+                type="search"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Search messages, senders, filenames..."
+              >
+            </label>
+
+            <label class="field" for="filter-sender">
+              <span class="field-label">Sender</span>
+              <select id="filter-sender">
+                <option value="">All senders</option>
+              </select>
+            </label>
+
+            <label class="field" for="filter-date-from">
+              <span class="field-label">From date</span>
+              <input id="filter-date-from" type="date">
+            </label>
+
+            <label class="field" for="filter-date-to">
+              <span class="field-label">To date</span>
+              <input id="filter-date-to" type="date">
+            </label>
+
+            <label class="field" for="filter-attachment">
+              <span class="field-label">Attachment</span>
+              <select id="filter-attachment">
+                <option value="">Any message</option>
+                <option value="any">Has attachment</option>
+                <option value="awaiting">Awaiting file</option>
+                <option value="omitted">Media omitted</option>
+                <option value="review">Needs review</option>
+                <option value="linked">Linked</option>
+                <option value="unavailable">File unavailable</option>
+              </select>
+            </label>
+
+            <div class="search-btns">
+              <button id="btn-clear-search" class="btn btn-ghost" type="button">Clear</button>
+            </div>
+          </div>
+
+          <div id="search-results-wrap" class="search-results-wrap" hidden>
+            <p id="search-summary" class="search-summary" aria-live="polite"></p>
+            <ul id="search-results" class="search-results"></ul>
+          </div>
+        </section>
+
+        <div class="workspace-body">
+          <section id="welcome-view" class="welcome-view" aria-labelledby="welcome-heading">
+            <div class="welcome-card">
+              <h2 id="welcome-heading">Read and archive WhatsApp chats on your device</h2>
+              <p class="welcome-lead">
+                Open a WhatsApp <code>.zip</code> or <code>.txt</code> export directly in your browser.
+                Search messages, inspect media locally, and export a portable backup you control.
+              </p>
+              <ol class="welcome-steps">
+                <li>Select a WhatsApp <code>.zip</code> or <code>.txt</code> export, or explore with <strong>Try a demo</strong>.</li>
+                <li>Review participants, dates, and matched or missing attachments before opening.</li>
+                <li>Read, search, set <strong>Me</strong>, and manually link any omitted or renamed files.</li>
+                <li>Click <strong>Download backup</strong> to save a portable, <strong>unencrypted</strong> <code>.chatarchive.zip</code> copy you can restore in any fresh browser.</li>
+              </ol>
+              <div class="welcome-cta">
+                <button id="btn-welcome-import" class="btn btn-primary" type="button">
+                  Choose .txt or .zip
+                </button>
+                <button id="btn-welcome-restore" class="btn btn-secondary" type="button">
+                  Restore backup
+                </button>
+                <button id="btn-try-demo" class="btn btn-ghost" type="button">
+                  Try a demo
+                </button>
+              </div>
+              <div class="welcome-notes">
+                <p class="muted-note">
+                  <strong>Storage &amp; backups:</strong> Session-only reading is the default. Any browser saves
+                  can disappear when site data is cleared—a downloaded <code>.chatarchive.zip</code> (unencrypted)
+                  is the copy you control, and restoring it reopens the chat in Chat Archive Reader.
+                </p>
+                <p class="muted-note">
+                  Your chats and attachments are processed on your device. The app does not upload them.
+                  GitHub Pages serves the app and logs visitor IP addresses for security.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <div id="reader-view" class="reader-view" hidden>
+            <div class="timeline-controls" aria-label="Timeline navigation">
+              <div class="nav-group">
+                <label class="jump-label" for="jump-date-input">
+                  <span>Jump to date</span>
+                  <input id="jump-date-input" class="date-compact" type="date">
+                </label>
+                <button id="btn-jump-date" class="btn btn-ghost btn-sm" type="button">Go</button>
+              </div>
+              <span id="window-status" class="window-status"></span>
+              <button id="btn-return-latest" class="btn btn-secondary btn-sm" type="button">
+                Return to latest
+              </button>
+            </div>
+
+            <div
+              id="timeline"
+              class="timeline"
+              role="region"
+              aria-label="Conversation timeline"
+              tabindex="-1"
+            >
+              <button id="btn-load-earlier" class="btn btn-ghost btn-load" type="button" hidden>
+                Load earlier messages
+              </button>
+              <div id="timeline-content" class="timeline-content"></div>
+              <button id="btn-load-newer" class="btn btn-ghost btn-load" type="button" hidden>
+                Load newer messages
+              </button>
+            </div>
+          </div>
+
+          <aside
+            id="attachments-panel"
+            class="attachments-panel"
+            aria-label="Attachments in this chat"
+            hidden
+          >
+            <div class="panel-header">
+              <h2 class="panel-title">Attachments</h2>
+              <button id="btn-close-attachments" class="icon-btn" type="button" aria-label="Close attachments panel">
+                Close
+              </button>
+            </div>
+            <div class="panel-toolbar">
+              <button id="btn-panel-add-files" class="btn btn-secondary btn-sm" type="button">
+                Add files (batch)
+              </button>
+            </div>
+            <ul id="attachments-list" class="attachments-list"></ul>
+            <p id="attachments-empty" class="muted-note" hidden>
+              No explicit attachment markers were found in this chat.
+            </p>
+          </aside>
+        </div>
+      </main>
+    </div>
+
+    <!-- Modal backdrop & accessible dialog container -->
+    <div id="modal-root" class="modal-root" hidden>
+      <div id="modal-backdrop" class="modal-backdrop"></div>
+      <div
+        id="modal-dialog"
+        class="modal-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+        tabindex="-1"
+      >
+        <div class="modal-header">
+          <h2 id="modal-title" class="modal-title"></h2>
+          <button id="modal-close-btn" class="icon-btn" type="button" aria-label="Close dialog">Close</button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+        <div id="modal-footer" class="modal-footer"></div>
+      </div>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

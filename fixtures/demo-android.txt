@@ -1,0 +1,26 @@
+17/12/26, 18:40 - Messages and calls are end-to-end encrypted. No one outside of this chat can read or listen to them.
+17/12/26, 18:40 - Maya Patel created group "Weekend Trek Plan"
+17/12/26, 18:41 - Maya Patel changed the subject to "Trek: Sahyadri Plan"
+17/12/26, 18:42 - Maya Patel: नमस्कार मंडळी! उद्या सकाळी १० वाजता भेटूया का?
+17/12/26, 18:44 - Dev Kulkarni: बहुत बढ़िया! Yes, I am in ✅
+Note: let us meet at Gate 2 near the tea stall ☕
+
+Bring rain covers just in case.
+17/12/26, 18:46 - +91 98200 55102: Count me in too! Please double-check budget-draft.pdf before Saturday.
+17/12/26, 18:48 - Aarav Joshi: Here is the checklist page: https://example.org/trek-checklist
+18/12/26, 09:15 - Maya Patel: I added Dev Kulkarni to the spreadsheet
+18/12/26, 09:15 - Dev Kulkarni: Got it! Same-minute reply right after Maya.
+18/12/26, 09:18 - Maya Patel: IMG-20261218-WA0001.jpg (file attached)
+Morning trail map photo 🚀
+18/12/26, 09:20 - Dev Kulkarni: voice-note.wav (file attached)
+18/12/26, 09:22 - Aarav Joshi: clip-trail.webm (file attached)
+Short preview clip of the path
+18/12/26, 09:24 - Aarav Joshi: clip-trail.mp4 (file attached)
+18/12/26, 09:26 - Maya Patel: itinerary.pdf (file attached)
+Schedule PDF for everyone
+19/12/26, 10:05 - +91 98200 55102: <Media omitted>
+19/12/26, 10:08 - Dev Kulkarni: dup-photo.png (file attached)
+Two folders have dup-photo.png — needs review
+19/12/26, 10:12 - Aarav Joshi: trail-poster.png (file attached)
+19/12/26, 10:15 - Missed voice call
+20/12/26, 11:00 - Maya Patel: Safety check text: <img src=x onerror=alert(1)> <script>alert("xss")</script>
