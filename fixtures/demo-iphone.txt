@@ -1,0 +1,9 @@
+﻿‎[17/12/2026, 8:10:05 AM] Messages and calls are end-to-end encrypted.
+[17/12/2026, 8:11:12 AM] Priya Nair: Good morning! Ready for the briefing?
+[17/12/2026, 8:12:40 AM] Rohan Desai: होय, तयार आहे! Note: bring copy of plan-summary.pdf
+‎[17/12/2026, 8:14:00 AM] Priya Nair: ‎<attached: 00000001-itinerary.pdf>
+Updated morning schedule
+‎[18/12/2026, 1:05:33 PM] Rohan Desai: ‎image omitted
+[18/12/2026, 1:05:33 PM] Priya Nair: Second message at the exact same second.
+‎[18/12/2026, 1:07:10 PM] Rohan Desai: ‎document omitted • packing-list.pdf
+[18/12/2026, 1:09:45 PM] Priya Nair: Check notes at https://example.org/iphone-demo

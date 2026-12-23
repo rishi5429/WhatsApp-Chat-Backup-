@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+*.zip
+!fixtures/edge/fake-archive.zip
+.DS_Store
+Thumbs.db
+fixtures/edge/large-25k.txt
